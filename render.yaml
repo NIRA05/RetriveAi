@@ -1,0 +1,15 @@
+version: 0
+services:
+  - type: web
+    name: retrievai
+    env: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm run build
+    startCommand: npm start
+    autoDeploy: true
+    # Do NOT store secrets here. Add them in the Render dashboard under "Environment"
+    envVars:
+      - key: NODE_ENV
+        value: production
